@@ -1,0 +1,11 @@
+{
+  "name": "Birthday Information App",
+  "short_name": "Birthday Info",
+  "description": "Discover historical events, famous birthdays, and horoscope for your special day",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "orientation": "portrait",
+  "icons": []
+}
