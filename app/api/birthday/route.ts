@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 interface HistoricalEvent {
   year?: string;
   text: string;
+  image?: string;
 }
 
 interface HoroscopeResponse {
@@ -66,16 +67,29 @@ async function fetchHistoricalEvents(month: number, day: number): Promise<{
         if (data.events && Array.isArray(data.events)) {
           data.events.slice(0, 20).forEach((event: any) => {
             let text = '';
+            let image = '';
+            
             if (event.text) {
               text = event.text;
             } else if (event.pages && event.pages.length > 0) {
               text = event.pages[0].extract || event.pages[0].title || '';
             }
             
+            // Extract image URL if available
+            if (event.pages && event.pages.length > 0) {
+              const page = event.pages[0];
+              if (page.thumbnail && page.thumbnail.source) {
+                image = page.thumbnail.source;
+              } else if (page.originalimage && page.originalimage.source) {
+                image = page.originalimage.source;
+              }
+            }
+            
             if (text && text.trim().length > 0) {
               events.push({
                 year: event.year?.toString(),
                 text: text.trim(),
+                image: image || undefined,
               });
             }
           });
@@ -85,16 +99,29 @@ async function fetchHistoricalEvents(month: number, day: number): Promise<{
         if (data.births && Array.isArray(data.births)) {
           data.births.slice(0, 20).forEach((birth: any) => {
             let text = '';
+            let image = '';
+            
             if (birth.text) {
               text = birth.text;
             } else if (birth.pages && birth.pages.length > 0) {
               text = birth.pages[0].extract || birth.pages[0].title || '';
             }
             
+            // Extract image URL if available
+            if (birth.pages && birth.pages.length > 0) {
+              const page = birth.pages[0];
+              if (page.thumbnail && page.thumbnail.source) {
+                image = page.thumbnail.source;
+              } else if (page.originalimage && page.originalimage.source) {
+                image = page.originalimage.source;
+              }
+            }
+            
             if (text && text.trim().length > 0) {
               births.push({
                 year: birth.year?.toString(),
                 text: text.trim(),
+                image: image || undefined,
               });
             }
           });

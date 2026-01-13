@@ -7,6 +7,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 interface FamousBirthday {
   year?: string;
   text: string;
+  image?: string;
 }
 
 const monthNames = [
@@ -133,12 +134,31 @@ function BirthdaysContent() {
             <ul className="space-y-6">
               {birthdays.map((birthday, index) => (
                 <li key={index} className="border-l-4 border-purple-500 pl-4 py-2">
-                  <div className="flex items-start">
-                    <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-purple-100 text-purple-600 font-bold mr-4 flex-shrink-0">
+                  <div className="flex items-start gap-4">
+                    {birthday.image ? (
+                      <img 
+                        src={birthday.image} 
+                        alt="Person" 
+                        className="w-20 h-20 rounded-full object-cover flex-shrink-0 border-4 border-purple-200"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                          const yearBadge = e.currentTarget.nextElementSibling;
+                          if (yearBadge) yearBadge.classList.remove('hidden');
+                        }}
+                      />
+                    ) : null}
+                    <span className={`inline-flex items-center justify-center w-12 h-12 rounded-full bg-purple-100 text-purple-600 font-bold flex-shrink-0 ${birthday.image ? 'hidden' : ''}`}>
                       {birthday.year}
                     </span>
                     <div className="flex-1">
-                      <p className="text-gray-800 text-lg leading-relaxed">{birthday.text}</p>
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-gray-800 text-lg leading-relaxed flex-1">{birthday.text}</p>
+                        {birthday.image && (
+                          <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-purple-100 text-purple-600 font-semibold text-sm flex-shrink-0">
+                            {birthday.year}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </li>

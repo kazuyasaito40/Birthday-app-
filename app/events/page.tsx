@@ -7,6 +7,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 interface HistoricalEvent {
   year?: string;
   text: string;
+  image?: string;
 }
 
 const monthNames = [
@@ -133,12 +134,31 @@ function EventsContent() {
             <ul className="space-y-6">
               {events.map((event, index) => (
                 <li key={index} className="border-l-4 border-blue-500 pl-4 py-2">
-                  <div className="flex items-start">
-                    <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-blue-100 text-blue-600 font-bold mr-4 flex-shrink-0">
+                  <div className="flex items-start gap-4">
+                    {event.image ? (
+                      <img 
+                        src={event.image} 
+                        alt="Event" 
+                        className="w-20 h-20 rounded-lg object-cover flex-shrink-0 border-4 border-blue-200"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                          const yearBadge = e.currentTarget.nextElementSibling;
+                          if (yearBadge) yearBadge.classList.remove('hidden');
+                        }}
+                      />
+                    ) : null}
+                    <span className={`inline-flex items-center justify-center w-12 h-12 rounded-full bg-blue-100 text-blue-600 font-bold flex-shrink-0 ${event.image ? 'hidden' : ''}`}>
                       {event.year}
                     </span>
                     <div className="flex-1">
-                      <p className="text-gray-800 text-lg leading-relaxed">{event.text}</p>
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-gray-800 text-lg leading-relaxed flex-1">{event.text}</p>
+                        {event.image && (
+                          <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-blue-100 text-blue-600 font-semibold text-sm flex-shrink-0">
+                            {event.year}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </li>
