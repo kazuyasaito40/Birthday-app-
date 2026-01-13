@@ -85,6 +85,11 @@ async function fetchHistoricalEvents(month: number, day: number): Promise<{
               }
             }
             
+            // Fallback: Generate a placeholder image using year
+            if (!image && event.year) {
+              image = `https://placehold.co/100x100/2563eb/white?text=${event.year}`;
+            }
+            
             if (text && text.trim().length > 0) {
               events.push({
                 year: event.year?.toString(),
@@ -115,6 +120,15 @@ async function fetchHistoricalEvents(month: number, day: number): Promise<{
               } else if (page.originalimage && page.originalimage.source) {
                 image = page.originalimage.source;
               }
+            }
+            
+            // Fallback: Generate a placeholder image using initials from name
+            if (!image && birth.text) {
+              // Extract name (usually before comma or dash)
+              const nameMatch = birth.text.match(/^([^,\-\(]+)/);
+              const name = nameMatch ? nameMatch[1].trim() : birth.year || '?';
+              const initials = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+              image = `https://placehold.co/100x100/9333ea/white?text=${encodeURIComponent(initials)}`;
             }
             
             if (text && text.trim().length > 0) {
@@ -178,17 +192,34 @@ async function fetchHistoricalEvents(month: number, day: number): Promise<{
         const births: HistoricalEvent[] = [];
 
         if (data.data && data.data.Events && Array.isArray(data.data.Events)) {
-          events.push(...data.data.Events.map((event: any) => ({
-            year: event.year?.toString(),
-            text: event.text || '',
-          })).filter((e: HistoricalEvent) => e.text && e.text.trim().length > 0));
+          events.push(...data.data.Events.map((event: any) => {
+            const year = event.year?.toString() || '';
+            const text = event.text || '';
+            // Generate placeholder image for events
+            const image = year ? `https://placehold.co/100x100/2563eb/white?text=${year}` : undefined;
+            return {
+              year,
+              text,
+              image,
+            };
+          }).filter((e: HistoricalEvent) => e.text && e.text.trim().length > 0));
         }
 
         if (data.data && data.data.Births && Array.isArray(data.data.Births)) {
-          births.push(...data.data.Births.map((birth: any) => ({
-            year: birth.year?.toString(),
-            text: birth.text || '',
-          })).filter((b: HistoricalEvent) => b.text && b.text.trim().length > 0));
+          births.push(...data.data.Births.map((birth: any) => {
+            const year = birth.year?.toString() || '';
+            const text = birth.text || '';
+            // Generate placeholder image with initials for births
+            const nameMatch = text.match(/^([^,\-\(]+)/);
+            const name = nameMatch ? nameMatch[1].trim() : year;
+            const initials = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+            const image = initials ? `https://placehold.co/100x100/9333ea/white?text=${encodeURIComponent(initials)}` : undefined;
+            return {
+              year,
+              text,
+              image,
+            };
+          }).filter((b: HistoricalEvent) => b.text && b.text.trim().length > 0));
         }
 
         return { events, births };
