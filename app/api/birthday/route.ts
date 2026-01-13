@@ -127,7 +127,7 @@ async function fetchHistoricalEvents(month: number, day: number): Promise<{
               // Extract name (usually before comma or dash)
               const nameMatch = birth.text.match(/^([^,\-\(]+)/);
               const name = nameMatch ? nameMatch[1].trim() : birth.year || '?';
-              const initials = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+              const initials = name.split(' ').map((w: string) => w[0]).join('').substring(0, 2).toUpperCase();
               image = `https://placehold.co/100x100/9333ea/white?text=${encodeURIComponent(initials)}`;
             }
             
@@ -212,7 +212,7 @@ async function fetchHistoricalEvents(month: number, day: number): Promise<{
             // Generate placeholder image with initials for births
             const nameMatch = text.match(/^([^,\-\(]+)/);
             const name = nameMatch ? nameMatch[1].trim() : year;
-            const initials = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+            const initials = name.split(' ').map((w: string) => w[0]).join('').substring(0, 2).toUpperCase();
             const image = initials ? `https://placehold.co/100x100/9333ea/white?text=${encodeURIComponent(initials)}` : undefined;
             return {
               year,
