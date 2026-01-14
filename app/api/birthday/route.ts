@@ -380,6 +380,11 @@ export async function GET(request: NextRequest) {
     const horoscope = await fetchHoroscope(zodiacSign);
     console.log(`[API] Horoscope fetched: ${horoscope ? 'yes' : 'no'}`);
 
+    const summary =
+      horoscope?.description ||
+      historicalData.events[0]?.text ||
+      `Insights for ${month}/${day}.`;
+
     const result = {
       month,
       day,
@@ -387,6 +392,7 @@ export async function GET(request: NextRequest) {
       events: historicalData.events,
       births: historicalData.births,
       horoscope,
+      summary,
     };
 
     return NextResponse.json(result);

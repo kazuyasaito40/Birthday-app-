@@ -2,8 +2,10 @@
 
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import Horoscope from '../components/Horoscope';
+import Image from 'next/image';
 import LoadingSpinner from '../components/LoadingSpinner';
+import { getZodiacImage, getZodiacImageAlt } from '../lib/zodiacAssets';
+import { getZodiacTemplate } from '../lib/zodiacTemplates';
 
 interface BirthdayData {
   month: number;
@@ -19,12 +21,24 @@ interface BirthdayData {
     mood?: string;
     compatibility?: string;
   } | null;
+  summary: string;
 }
 
 const monthNames = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December'
 ];
+
+function getOrdinalSuffix(day: number): string {
+  if (day >= 11 && day <= 13) {
+    return 'th';
+  }
+  const lastDigit = day % 10;
+  if (lastDigit === 1) return 'st';
+  if (lastDigit === 2) return 'nd';
+  if (lastDigit === 3) return 'rd';
+  return 'th';
+}
 
 function ResultsContent() {
   const searchParams = useSearchParams();
@@ -90,49 +104,104 @@ function ResultsContent() {
   }
 
   const monthName = monthNames[data.month - 1];
+  const dateLabel = `${monthName} ${data.day}${getOrdinalSuffix(data.day)}`;
+  const signLabel = data.zodiacSign.charAt(0).toUpperCase() + data.zodiacSign.slice(1);
+  const zodiacImage = getZodiacImage(data.zodiacSign, data.month);
+  const zodiacAlt = getZodiacImageAlt(data.zodiacSign, data.month);
+  const template = getZodiacTemplate(data.zodiacSign);
 
   return (
-    <main className="min-h-screen bg-navy-900 py-8 px-4">
-      <div className="max-w-4xl mx-auto">
+    <main className="min-h-screen bg-[#f9f5ec] py-10 px-4 text-[#2b1c12]">
+      <div className="max-w-6xl mx-auto">
         <div className="mb-6">
           <button
             onClick={() => router.push('/')}
-            className="text-yellow-400 hover:text-yellow-300 font-semibold mb-4 inline-flex items-center"
+            className="text-[#a5742b] hover:text-[#8e5f1c] font-semibold mb-4 inline-flex items-center"
           >
             ← Back to Home
           </button>
-          <h1 className="text-3xl md:text-4xl font-bold text-yellow-400 mb-2">
-            {monthName} {data.day}
-          </h1>
-          <p className="text-gray-200">Your birthday information</p>
         </div>
 
-        <div className="space-y-6">
-          <Horoscope horoscope={data.horoscope} />
-          
-          {/* Navigation Buttons */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <button
-              onClick={() => router.push(`/events?month=${data.month}&day=${data.day}`)}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-6 px-8 rounded-lg shadow-lg transition-all duration-200 transform hover:scale-105 flex flex-col items-center justify-center"
-            >
-              <svg className="w-12 h-12 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-              </svg>
-              <span className="text-xl">Historical Events</span>
-              <span className="text-sm opacity-80 mt-1">Last 50 Years</span>
-            </button>
-            
-            <button
-              onClick={() => router.push(`/birthdays?month=${data.month}&day=${data.day}`)}
-              className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-6 px-8 rounded-lg shadow-lg transition-all duration-200 transform hover:scale-105 flex flex-col items-center justify-center"
-            >
-              <svg className="w-12 h-12 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
-              <span className="text-xl">Famous Birthdays</span>
-              <span className="text-sm opacity-80 mt-1">Last 50 Years</span>
-            </button>
+        <div className="grid lg:grid-cols-[360px_1fr] gap-10">
+          <div className="space-y-6">
+            <div className="bg-white rounded-lg border border-[#e6d7b8] p-6 shadow-sm">
+              <div className="flex flex-col items-center text-center gap-4">
+                <Image
+                  src={zodiacImage}
+                  alt={zodiacAlt}
+                  width={220}
+                  height={220}
+                  priority
+                />
+                <div className="text-[#a5742b] font-semibold uppercase tracking-[0.2em] text-xs">
+                  {signLabel}
+                </div>
+                <div className="text-[#a5742b] text-sm tracking-wide">
+                  {template.dateRange}
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-[#a5742b] text-[#f8f1e1] rounded-lg border border-[#7a4f1a] p-6 shadow-sm">
+              <h3 className="font-serif text-2xl mb-4">{template.title}</h3>
+              <div className="space-y-2 text-sm leading-relaxed">
+                <p>
+                  <span className="font-semibold">Planetary Influences:</span> Ruling planet: {template.rulingPlanet}. Personal planets: {template.personalPlanets}.
+                </p>
+                <p>
+                  <span className="font-semibold">Virtues:</span> {template.virtues}
+                </p>
+                <p>
+                  <span className="font-semibold">Vices:</span> {template.vices}
+                </p>
+                <p>
+                  <span className="font-semibold">Careers:</span> {template.careers}
+                </p>
+                <p>
+                  <span className="font-semibold">Skills & Aptitudes:</span> {template.skills}
+                </p>
+                <p>
+                  <span className="font-semibold">Compatible With:</span> {template.compatibleWith}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            <div className="space-y-4">
+              <h1 className="font-serif text-4xl md:text-5xl">{dateLabel}</h1>
+              <p className="text-lg leading-relaxed text-[#3b2b1f]">{data.summary}</p>
+              <p className="text-lg leading-relaxed text-[#3b2b1f]">{template.secondParagraph}</p>
+            </div>
+
+            <div className="text-center">
+              <p className="font-serif text-lg text-[#2b1c12]">Motto</p>
+              <p className="font-serif text-2xl text-[#a5742b]">{template.motto}</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <button
+                onClick={() => router.push(`/events?month=${data.month}&day=${data.day}`)}
+                className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-5 px-6 rounded-lg shadow-lg transition-all duration-200 transform hover:scale-105 flex flex-col items-center justify-center"
+              >
+                <svg className="w-10 h-10 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span className="text-lg">Historical Events</span>
+                <span className="text-sm opacity-80 mt-1">Last 50 Years</span>
+              </button>
+
+              <button
+                onClick={() => router.push(`/birthdays?month=${data.month}&day=${data.day}`)}
+                className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-5 px-6 rounded-lg shadow-lg transition-all duration-200 transform hover:scale-105 flex flex-col items-center justify-center"
+              >
+                <svg className="w-10 h-10 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <span className="text-lg">Famous Birthdays</span>
+                <span className="text-sm opacity-80 mt-1">Last 50 Years</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
