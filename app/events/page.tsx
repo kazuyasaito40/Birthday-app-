@@ -80,7 +80,7 @@ function EventsContent() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-navy-900 flex flex-col items-center justify-center px-4 py-8">
+      <main className="min-h-screen bg-black flex flex-col items-center justify-center px-4 py-8">
         <LoadingSpinner />
       </main>
     );
@@ -88,7 +88,7 @@ function EventsContent() {
 
   if (error) {
     return (
-      <main className="min-h-screen bg-navy-900 flex flex-col items-center justify-center px-4 py-8">
+      <main className="min-h-screen bg-black flex flex-col items-center justify-center px-4 py-8">
         <div className="bg-white rounded-lg shadow-md p-8 max-w-md w-full text-center">
           <h2 className="text-2xl font-bold text-red-600 mb-4">Error</h2>
           <p className="text-gray-600 mb-6">{error}</p>
@@ -106,7 +106,7 @@ function EventsContent() {
   const monthName = monthNames[month - 1];
 
   return (
-    <main className="min-h-screen bg-navy-900 py-8 px-4">
+    <main className="min-h-screen bg-black py-8 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="mb-6">
           <button
@@ -174,7 +174,7 @@ function EventsContent() {
 export default function EventsPage() {
   return (
     <Suspense fallback={
-      <main className="min-h-screen bg-navy-900 flex flex-col items-center justify-center px-4 py-8">
+      <main className="min-h-screen bg-black flex flex-col items-center justify-center px-4 py-8">
         <LoadingSpinner />
       </main>
     }>

@@ -38,6 +38,28 @@ npm run dev
 
 3. Open [http://localhost:3000](http://localhost:3000) in your browser
 
+### Accessing from Your Phone
+
+To access the app from your phone on the same network:
+
+1. **Find your computer's local IP address:**
+   - **macOS/Linux**: Run `ifconfig | grep "inet " | grep -v 127.0.0.1` or `ipconfig getifaddr en0` (macOS)
+   - **Windows**: Run `ipconfig` and look for "IPv4 Address" under your active network adapter
+   - Or use the helper script: `npm run get-ip`
+
+2. **Make sure your phone is on the same Wi-Fi network** as your computer
+
+3. **Access the app from your phone's browser** using:
+   ```
+   http://YOUR_IP_ADDRESS:3000
+   ```
+   For example: `http://192.168.1.100:3000`
+
+4. **If it still doesn't work:**
+   - Check your firewall settings (allow port 3000)
+   - Make sure both devices are on the same network
+   - Try restarting the dev server
+
 ### Building for Production
 
 ```bash
