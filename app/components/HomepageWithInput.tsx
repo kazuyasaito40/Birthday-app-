@@ -63,7 +63,7 @@ export default function HomepageWithInput() {
     <div 
       className="relative w-screen h-screen overflow-hidden fixed inset-0"
       style={{
-        backgroundImage: 'url(/Bday-app.svg)',
+        backgroundImage: 'url(/homepage-bday-app.svg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center center',
         backgroundRepeat: 'no-repeat',
