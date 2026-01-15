@@ -64,22 +64,23 @@ export default function HomepageWithInput() {
       className="relative w-screen h-screen overflow-hidden fixed inset-0"
       style={{
         backgroundImage: 'url(/Bday-app.svg)',
-        backgroundSize: 'contain',
-        backgroundPosition: 'right center',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center center',
         backgroundRepeat: 'no-repeat',
         backgroundColor: '#0a0909'
       }}
     >
-      {/* Overlay Interactive Elements - Positioned to match SVG button locations */}
+      {/* Overlay Interactive Elements - Positioned where buttons should be */}
       <form onSubmit={handleSubmit} className="absolute inset-0 z-10 pointer-events-none">
         <div 
           className="absolute space-y-4 pointer-events-auto"
           style={{
-            right: '10%',
-            bottom: '15%',
-            width: '28%',
-            minWidth: '280px',
-            maxWidth: '400px'
+            left: '50%',
+            transform: 'translateX(-50%)',
+            bottom: '20%',
+            width: '30%',
+            minWidth: '300px',
+            maxWidth: '450px'
           }}
         >
             {/* Month Button/Dropdown */}
