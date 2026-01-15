@@ -77,7 +77,7 @@ export default function HomepageWithInput() {
           style={{
             left: '50%',
             transform: 'translateX(-50%)',
-            bottom: '30%',
+            bottom: '22%',
             width: '30%',
             minWidth: '300px',
             maxWidth: '450px'
