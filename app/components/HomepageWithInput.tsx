@@ -61,18 +61,27 @@ export default function HomepageWithInput() {
 
   return (
     <div 
-      className="relative w-full h-screen overflow-hidden"
+      className="relative w-screen h-screen overflow-hidden fixed inset-0"
       style={{
         backgroundImage: 'url(/Bday-app.svg)',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'center center',
         backgroundRepeat: 'no-repeat',
         backgroundColor: '#0a0909'
       }}
     >
-      {/* Overlay Interactive Elements */}
-      <form onSubmit={handleSubmit} className="absolute inset-0 flex items-center justify-center z-10">
-        <div className="relative w-[60%] max-w-md space-y-4" style={{ marginTop: '40%' }}>
+      {/* Overlay Interactive Elements - Positioned on Left Side */}
+      <form onSubmit={handleSubmit} className="absolute inset-0 z-10 pointer-events-none">
+        <div 
+          className="absolute space-y-4 pointer-events-auto"
+          style={{
+            left: '8%',
+            bottom: '15%',
+            width: '28%',
+            minWidth: '280px',
+            maxWidth: '400px'
+          }}
+        >
             {/* Month Button/Dropdown */}
             <div className="relative">
               <select
@@ -83,9 +92,10 @@ export default function HomepageWithInput() {
                   setDay('');
                   setError('');
                 }}
-                className="w-full px-6 py-4 text-xl font-semibold bg-[#bb8e53] text-[#0a0909] rounded-lg border-2 border-[#aa753e] cursor-pointer appearance-none text-center hover:bg-[#aa753e] transition-colors focus:outline-none focus:ring-2 focus:ring-[#f3ce9e]"
+                className="w-full px-6 py-4 text-xl font-semibold bg-[#bb8e53] text-[#0a0909] rounded-lg border-2 border-[#aa753e] cursor-pointer appearance-none text-center hover:bg-[#aa753e] transition-colors focus:outline-none focus:ring-2 focus:ring-[#f3ce9e] opacity-100"
                 style={{
                   fontFamily: "'Apple Chancery', cursive",
+                  opacity: 1
                 }}
               >
                 <option value="">Month</option>
@@ -107,9 +117,10 @@ export default function HomepageWithInput() {
                   setError('');
                 }}
                 disabled={!month}
-                className="w-full px-6 py-4 text-xl font-semibold bg-[#bb8e53] text-[#0a0909] rounded-lg border-2 border-[#aa753e] cursor-pointer appearance-none text-center hover:bg-[#aa753e] transition-colors focus:outline-none focus:ring-2 focus:ring-[#f3ce9e] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full px-6 py-4 text-xl font-semibold bg-[#bb8e53] text-[#0a0909] rounded-lg border-2 border-[#aa753e] cursor-pointer appearance-none text-center hover:bg-[#aa753e] transition-colors focus:outline-none focus:ring-2 focus:ring-[#f3ce9e] disabled:opacity-50 disabled:cursor-not-allowed opacity-100"
                 style={{
                   fontFamily: "'Apple Chancery', cursive",
+                  opacity: month ? 1 : 0.7
                 }}
               >
                 <option value="">Day</option>
@@ -125,16 +136,17 @@ export default function HomepageWithInput() {
             <button
               type="submit"
               disabled={!month || !day}
-              className="w-full px-6 py-4 text-xl font-semibold bg-[#bb8e53] text-[#0a0909] rounded-lg border-2 border-[#aa753e] hover:bg-[#aa753e] transition-colors focus:outline-none focus:ring-2 focus:ring-[#f3ce9e] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full px-6 py-4 text-xl font-semibold bg-[#bb8e53] text-[#0a0909] rounded-lg border-2 border-[#aa753e] hover:bg-[#aa753e] transition-colors focus:outline-none focus:ring-2 focus:ring-[#f3ce9e] disabled:opacity-50 disabled:cursor-not-allowed opacity-100"
               style={{
                 fontFamily: "'Apple Chancery', cursive",
+                opacity: (month && day) ? 1 : 0.7
               }}
             >
               Discover
             </button>
 
             {error && (
-              <div className="text-red-400 text-sm text-center mt-2">{error}</div>
+              <div className="text-red-400 text-sm text-center mt-2 bg-white/90 px-2 py-1 rounded">{error}</div>
             )}
           </div>
         </form>
