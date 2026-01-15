@@ -133,6 +133,12 @@ function ResultsContent() {
                   height={220}
                   priority
                 />
+                <div className="text-[#a5742b] font-semibold uppercase tracking-[0.2em] text-sm">
+                  {signLabel}
+                </div>
+                <div className="text-[#a5742b] text-xs tracking-wide">
+                  {template.dateRange}
+                </div>
               </div>
             </div>
 
