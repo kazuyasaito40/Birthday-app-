@@ -64,18 +64,18 @@ export default function HomepageWithInput() {
       className="relative w-screen h-screen overflow-hidden fixed inset-0"
       style={{
         backgroundImage: 'url(/Bday-app.svg)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center center',
+        backgroundSize: 'contain',
+        backgroundPosition: 'right center',
         backgroundRepeat: 'no-repeat',
         backgroundColor: '#0a0909'
       }}
     >
-      {/* Overlay Interactive Elements - Positioned on Left Side */}
+      {/* Overlay Interactive Elements - Positioned to match SVG button locations */}
       <form onSubmit={handleSubmit} className="absolute inset-0 z-10 pointer-events-none">
         <div 
           className="absolute space-y-4 pointer-events-auto"
           style={{
-            left: '8%',
+            right: '10%',
             bottom: '15%',
             width: '28%',
             minWidth: '280px',
