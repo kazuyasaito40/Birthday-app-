@@ -170,13 +170,18 @@ function ResultsContent() {
           <div className="space-y-6">
             <div className="space-y-4">
               <h1 className="font-serif text-4xl md:text-5xl">{dateLabel}</h1>
-              <p className="text-lg leading-relaxed text-[#3b2b1f]">{data.summary}</p>
+              {data.summary && (
+                <p className="text-lg leading-relaxed text-[#3b2b1f] whitespace-pre-line">{data.summary}</p>
+              )}
+              {data.horoscope?.description && (
+                <p className="text-lg leading-relaxed text-[#3b2b1f]">{data.horoscope.description}</p>
+              )}
               <p className="text-lg leading-relaxed text-[#3b2b1f]">{template.secondParagraph}</p>
             </div>
 
-            <div className="text-center">
-              <p className="font-serif text-lg text-[#2b1c12]">Motto</p>
-              <p className="font-serif text-2xl text-[#a5742b]">{template.motto}</p>
+            <div className="text-center border-t border-[#e6d7b8] pt-6">
+              <p className="font-serif text-lg text-[#2b1c12] mb-2">Motto</p>
+              <p className="font-serif text-2xl text-[#a5742b] font-bold">{template.motto}</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
