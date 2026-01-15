@@ -169,20 +169,27 @@ function ResultsContent() {
 
           <div className="space-y-6">
             <div className="space-y-4">
-              <h1 className="font-serif text-4xl md:text-5xl">{dateLabel}</h1>
-              {data.summary && (
-                <p className="text-lg leading-relaxed text-[#3b2b1f] whitespace-pre-line">{data.summary}</p>
+              <h1 className="font-serif text-4xl md:text-5xl text-[#2b1c12]">{dateLabel}</h1>
+              {(data.summary || data.horoscope?.description) && (
+                <div className="space-y-3">
+                  <p className="text-lg leading-relaxed text-[#2b1c12] font-serif">
+                    {data.summary || data.horoscope?.description || 'Your birthday information'}
+                  </p>
+                </div>
               )}
-              {data.horoscope?.description && (
-                <p className="text-lg leading-relaxed text-[#3b2b1f]">{data.horoscope.description}</p>
+              {template.secondParagraph && (
+                <p className="text-lg leading-relaxed text-[#2b1c12] font-serif">
+                  {template.secondParagraph}
+                </p>
               )}
-              <p className="text-lg leading-relaxed text-[#3b2b1f]">{template.secondParagraph}</p>
             </div>
 
-            <div className="text-center border-t border-[#e6d7b8] pt-6">
-              <p className="font-serif text-lg text-[#2b1c12] mb-2">Motto</p>
-              <p className="font-serif text-2xl text-[#a5742b] font-bold">{template.motto}</p>
-            </div>
+            {template.motto && (
+              <div className="text-center border-t-2 border-[#a5742b] pt-6 mt-6">
+                <p className="font-serif text-lg text-[#2b1c12] mb-2 uppercase tracking-wide">Motto</p>
+                <p className="font-serif text-3xl text-[#a5742b] font-bold italic">{template.motto}</p>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <button
