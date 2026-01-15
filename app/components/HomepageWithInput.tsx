@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 
 export default function HomepageWithInput() {
   const [month, setMonth] = useState<string>('');
@@ -61,20 +60,16 @@ export default function HomepageWithInput() {
     : [];
 
   return (
-    <div className="relative w-full h-screen overflow-hidden">
-      {/* SVG Background - Full Screen */}
-      <div className="absolute inset-0 w-full h-full flex items-center justify-center">
-        <Image
-          src="/Bday-app.svg"
-          alt="Birthday App Homepage"
-          width={2768}
-          height={2532}
-          priority
-          className="w-full h-full object-cover"
-          style={{ objectFit: 'cover' }}
-        />
-      </div>
-      
+    <div 
+      className="relative w-full h-screen overflow-hidden"
+      style={{
+        backgroundImage: 'url(/Bday-app.svg)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        backgroundColor: '#0a0909'
+      }}
+    >
       {/* Overlay Interactive Elements */}
       <form onSubmit={handleSubmit} className="absolute inset-0 flex items-center justify-center z-10">
         <div className="relative w-[60%] max-w-md space-y-4" style={{ marginTop: '40%' }}>
