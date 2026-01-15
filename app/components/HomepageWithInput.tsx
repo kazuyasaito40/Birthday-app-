@@ -61,21 +61,23 @@ export default function HomepageWithInput() {
     : [];
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto">
-      {/* SVG Background */}
-      <div className="relative">
+    <div className="relative w-full h-screen overflow-hidden">
+      {/* SVG Background - Full Screen */}
+      <div className="absolute inset-0 w-full h-full flex items-center justify-center">
         <Image
           src="/Bday-app.svg"
           alt="Birthday App Homepage"
-          width={1100}
-          height={1000}
+          width={2768}
+          height={2532}
           priority
-          className="w-full h-auto"
+          className="w-full h-full object-cover"
+          style={{ objectFit: 'cover' }}
         />
-        
-        {/* Overlay Interactive Elements */}
-        <form onSubmit={handleSubmit} className="absolute inset-0">
-          <div className="absolute bottom-[20%] left-1/2 transform -translate-x-1/2 w-[60%] max-w-md space-y-4">
+      </div>
+      
+      {/* Overlay Interactive Elements */}
+      <form onSubmit={handleSubmit} className="absolute inset-0 flex items-center justify-center z-10">
+        <div className="relative w-[60%] max-w-md space-y-4" style={{ marginTop: '40%' }}>
             {/* Month Button/Dropdown */}
             <div className="relative">
               <select
@@ -141,7 +143,6 @@ export default function HomepageWithInput() {
             )}
           </div>
         </form>
-      </div>
     </div>
   );
 }
