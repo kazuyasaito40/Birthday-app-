@@ -164,7 +164,7 @@ function ResultsContent() {
 
         <div className="grid lg:grid-cols-[360px_1fr] gap-6 sm:gap-10">
           {/* Left Column - Zodiac Info */}
-          <div className="space-y-4 sm:space-y-6 order-2 lg:order-1">
+          <div className="space-y-4 sm:space-y-6 order-1">
             <div className="bg-white rounded-lg border border-[#e6d7b8] p-4 sm:p-6 shadow-sm">
               <div className="flex flex-col items-center text-center gap-4">
                 <Image
@@ -204,7 +204,7 @@ function ResultsContent() {
           </div>
 
           {/* Right Column - Main Content */}
-          <div className="space-y-4 sm:space-y-6 order-1 lg:order-2">
+          <div className="space-y-4 sm:space-y-6 order-2">
             <div className="space-y-4">
               <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#2b1c12]">{dateLabel}</h1>
               
